@@ -3,14 +3,14 @@
   metadata:
     description: "Achievements, rankings, stats and recommendations for your Stash library — performers, scenes, ratings, O-counts, and more."
   version: "1.2.4"
-  date: 2026-12-18 11:29:02
+  date: 2026-12-18 11:32:10
   path: stashPlus.zip
-  sha256: c7b296d2fbfc45d60a2fda1dedb414378488e044ca841fd19ee8800819d9fbfe
+  sha256: 673449e9192fa5a50bce5231f0bd543c7681f138f9314af07e4863f17a91cb38
 - id: stashOratings
   name: "Stash+ O Ratings"
   metadata:
     description: "Rate and comment on every individual O. Companion plugin for Stash+."
   version: "1.0.2"
-  date: 2026-12-18 11:29:02
+  date: 2026-12-18 11:32:10
   path: stashOratings.zip
   sha256: 779fa3882bd658141244f92d1bb8eddf3b00f9cbbe2a07c4bc1c394a288f40d2
