@@ -828,3 +828,107 @@
   from { opacity: 0; transform: translateX(30px); }
   to   { opacity: 1; transform: none; }
 }
+
+/* ─── Mobile / responsive ─────────────────────────────────────────────── */
+
+/* Tabs: single scrollable row at every width, no page overflow */
+.stash-plus-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.stash-plus-tabs::-webkit-scrollbar { display: none; }
+.stash-plus-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  scroll-snap-align: center;
+}
+
+/* Never let the page scroll sideways */
+.stash-plus-page {
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .stash-plus-page { padding: 1rem 0.9rem; }
+  .stash-plus-page h1 { font-size: 1.5rem; }
+  .stash-plus-header { margin-bottom: 1.25rem; }
+  .stash-plus-header button { margin-bottom: 0.4rem; }
+
+  .stash-plus-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+  .stash-plus-card { padding: 1rem; gap: 0.8rem; }
+  .stash-plus-card-icon { font-size: 2rem; }
+  .podium-reasons { grid-template-columns: 1fr; }
+
+  .podium-header { flex-direction: column; align-items: stretch; text-align: center; }
+  .podium-year-selector { flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+  .podium-year-select { max-width: 100%; }
+
+  .podium-stage { gap: 0.25rem; }
+  .podium-slot { width: 31%; }
+  .podium-avatar, .podium-avatar-placeholder { width: 64px; height: 64px; }
+  .podium-slot-first .podium-avatar,
+  .podium-slot-first .podium-avatar-placeholder { width: 80px; height: 80px; }
+  .podium-name { font-size: 0.8rem; max-width: 100%; }
+
+  .stash-plus-month-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .stash-plus-month-grid > div {
+    width: auto !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+  }
+  .stash-plus-month-grid > div:nth-child(-n+7),
+  .stash-plus-month-grid > div[title$="this month"] {
+    aspect-ratio: auto;
+    height: 2.2rem !important;
+  }
+
+  div[style*="repeat(12, 1fr)"] { grid-template-columns: repeat(6, 1fr) !important; }
+  .stash-plus-modal div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+
+  .stash-plus-modal-backdrop { padding: 0.75rem; align-items: center; }
+  .stash-plus-modal {
+    padding: 1.25rem 1rem;
+    max-height: 85vh;
+    border-radius: 14px;
+  }
+  .stash-plus-modal img[style*="120px"] { width: 96px !important; height: 54px !important; }
+
+  .stash-plus-score-table { font-size: 0.8rem; }
+  .podium-row { gap: 0.5rem; padding: 0.5rem 0.4rem; }
+  .podium-row-reason { white-space: normal; }
+
+  input.podium-year-select[type="text"] { max-width: 100% !important; width: 100% !important; }
+
+  .stash-plus-toasts { right: 0.5rem; left: 0.5rem; top: 4rem; }
+  .stash-plus-toast { width: auto; max-width: none; }
+
+  .stash-plus-nav-label { display: none; }
+}
+
+@media (max-width: 480px) {
+  .podium-platform { padding: 0.3rem 0; }
+  .podium-rank { font-size: 1.1rem; }
+  .podium-score { font-size: 0.65rem; }
+}
+
+/* Modals: centered, scroll stays inside the card, never leaks to the page */
+.stash-plus-modal-backdrop {
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+.stash-plus-modal {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  margin: auto;
+}
